@@ -30,7 +30,7 @@ export default function Privacy() {
       </section>
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <article className="panel p-6 sm:p-10">
+        <article className="panel doc p-6 sm:p-10">
           <h2>The TL;DR</h2>
           <p>
             <strong>The Password Generator (&ldquo;we&rdquo;, &ldquo;our&rdquo;, the &ldquo;Service&rdquo;) runs entirely in your browser.</strong> We do not see, store, log, or transmit

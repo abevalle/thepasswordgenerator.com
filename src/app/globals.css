@@ -25,6 +25,16 @@
   .btn-secondary {
     @apply rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm font-medium text-neutral-800 hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:bg-neutral-800;
   }
+  /* Long-form text (privacy, terms, about, blog). No typography plugin is installed. */
+  .doc { @apply text-neutral-700 dark:text-neutral-300 leading-relaxed; }
+  .doc h2 { @apply mt-10 mb-3 text-xl font-bold text-neutral-900 dark:text-white first:mt-0; }
+  .doc h3 { @apply mt-6 mb-2 text-lg font-semibold text-neutral-900 dark:text-white; }
+  .doc p { @apply my-3; }
+  .doc ul { @apply my-3 list-disc pl-5 space-y-1.5; }
+  .doc ol { @apply my-3 list-decimal pl-5 space-y-1.5; }
+  .doc a { @apply text-emerald-700 dark:text-emerald-400 underline underline-offset-2; }
+  .doc strong { @apply font-semibold text-neutral-900 dark:text-white; }
+  .doc code { @apply rounded bg-neutral-100 dark:bg-neutral-800 px-1 py-0.5 font-mono text-sm; }
   .page-title {
     @apply text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50;
   }

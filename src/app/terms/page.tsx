@@ -30,7 +30,7 @@ export default function Terms() {
       </section>
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <article className="panel p-6 sm:p-10">
+        <article className="panel doc p-6 sm:p-10">
           <h2>1. Acceptance of Terms</h2>
           <p>
             By accessing or using The Password Generator (the &ldquo;Service&rdquo;), you agree to be bound by these Terms of Service. If you do not agree to these terms, do not use the Service.

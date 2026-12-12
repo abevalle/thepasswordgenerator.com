@@ -47,7 +47,7 @@ export default function About() {
       </section>
 
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
-        <article className="panel p-6 sm:p-10">
+        <article className="panel doc p-6 sm:p-10">
           <h2>The story</h2>
           <p>
             <strong>thepasswordgenerator.com</strong> sat dormant for years — a perfectly descriptive domain quietly expiring in
