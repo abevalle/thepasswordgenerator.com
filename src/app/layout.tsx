@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     template: '%s | The Password Generator',
   },
   description:
-    'Generate cryptographically strong passwords, memorable passphrases, and short easy-to-remember passwords entirely in your browser. No tracking, no upload, no limits.',
+    'Generate cryptographically strong passwords, memorable passphrases, and short easy-to-remember passwords entirely in your browser. No sign-up, no upload, no limits.',
   keywords: [
     'password generator',
     'secure password',
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'The Password Generator — Secure Random Passwords & Passphrases',
     description:
-      'Free in-browser password generator. Cryptographically strong. No tracking. No upload.',
+      'Free in-browser password generator. Cryptographically strong. No sign-up. No upload.',
   },
   manifest: '/manifest.json',
   icons: {
@@ -69,6 +69,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        {/* Ask AdSense for non-personalized ads only. Must run before adsbygoogle.js loads. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              '(window.adsbygoogle = window.adsbygoogle || []).requestNonPersonalizedAds = 1;',
+          }}
+        />
+      </head>
       <body
         className={`${poppins.className} bg-gradient-to-br from-indigo-50 to-rose-50 dark:from-gray-900 dark:to-gray-800 min-h-screen text-gray-900 dark:text-gray-100`}
       >
@@ -85,6 +94,13 @@ export default function RootLayout({
           gtag('js', new Date());
           gtag('config', 'G-4HNF0DRJMG');`}
         </Script>
+        <Script
+          id="google-adsense"
+          strategy="afterInteractive"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7359270153499473"
+          crossOrigin="anonymous"
+        />
       </body>
     </html>
   )

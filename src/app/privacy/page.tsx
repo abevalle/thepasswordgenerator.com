@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 }
 
 export default function Privacy() {
-  const lastUpdated = 'May 17, 2026'
+  const lastUpdated = 'December 12, 2026'
 
   return (
     <main className="min-h-screen">
@@ -68,12 +68,23 @@ export default function Privacy() {
             We do not enable Google Signals, advertising features, or any cross-site identity linking inside GA4. You can opt out at any time by installing the official <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics Opt-out Browser Add-on</a>, by using a privacy-focused browser, or by enabling browser tracking protection.
           </p>
 
-          <h3>2.2 Approximate Geographic Location</h3>
+          <h3>2.2 Advertising</h3>
+          <p>
+            The Service shows ads from Google AdSense to cover its running costs. We ask Google to serve <strong>non-personalized ads only</strong>. That means ads are chosen from the page you are viewing and your general location (such as your country or city), not from your browsing history or an interest profile.
+          </p>
+          <p>
+            Even non-personalized ads use cookies or similar identifiers so Google can limit how often you see the same ad, report ad totals, and detect fraud and abuse. Google receives standard request data (IP address, browser and device type, and the page URL) when it serves an ad. Ads never see the passwords you generate, because they are created in your browser and are never sent anywhere.
+          </p>
+          <p>
+            You can learn how Google uses this data at <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites that use its services</a> and manage Google ad settings at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a>. Ad blockers and browser tracking protection also work on this site, and the tool works the same with ads blocked.
+          </p>
+
+          <h3>2.3 Approximate Geographic Location</h3>
           <p>
             Our hosting platform (Vercel) detects the country your request originates from at the edge and stores it in a short-lived cookie (24 hours) so we can show region-appropriate content (such as legal notices required by your jurisdiction). The country code never identifies you personally and is derived from your IP address without ever exposing the IP to our application code.
           </p>
 
-          <h3>2.3 Contact Form Submissions</h3>
+          <h3>2.4 Contact Form Submissions</h3>
           <p>
             If you choose to use the contact form, we will receive the email address and message you provide. This information is used only to reply to your inquiry. We do not add contact form submissions to a mailing list.
           </p>
@@ -84,6 +95,7 @@ export default function Privacy() {
           </p>
           <ul>
             <li><strong>Analytics cookies</strong> set by Google Analytics. These contain a random identifier that lets GA4 distinguish unique visitors. They contain no personal information and you can block them at the browser level.</li>
+            <li><strong>Advertising cookies</strong> set by Google AdSense for frequency capping, ad reporting, and fraud prevention. Because we request non-personalized ads, they are not used to build an interest profile for ad targeting.</li>
             <li><strong>A <code>geo</code> cookie</strong> containing a two-letter country code, set on first visit and expiring after 24 hours.</li>
             <li><strong>No local storage of passwords.</strong> The tool does not write generated passwords to <code>localStorage</code>, <code>sessionStorage</code>, IndexedDB, or any other client-side store.</li>
           </ul>
@@ -94,7 +106,7 @@ export default function Privacy() {
           </p>
           <ul>
             <li><strong>Google Analytics</strong> — anonymous usage analytics. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google&apos;s privacy policy</a>.</li>
-            <li><strong>Google AdSense</strong> (if/when displayed) — contextual advertising. See Google&apos;s privacy policy.</li>
+            <li><strong>Google AdSense</strong> — non-personalized advertising, described in section 2.2. See <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">how Google uses cookies in advertising</a>.</li>
             <li><strong>Vercel</strong> — our hosting provider. Vercel processes requests on our behalf and may log standard request metadata (IP, user agent, URL, timestamp) for security and reliability purposes. See <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel&apos;s privacy policy</a>.</li>
             <li><strong>Google Fonts</strong> — we self-host fonts through Next.js where possible to avoid sending requests to Google&apos;s font CDN.</li>
           </ul>
@@ -125,14 +137,14 @@ export default function Privacy() {
             <li><strong>Right to know</strong> what categories of personal information we collect, why, and with whom we share it (described above).</li>
             <li><strong>Right to delete</strong> personal information we collect about you, subject to certain exceptions.</li>
             <li><strong>Right to correct</strong> inaccurate personal information.</li>
-            <li><strong>Right to opt out of the sale or sharing</strong> of personal information. <strong>We do not sell personal information.</strong></li>
+            <li><strong>Right to opt out of the sale or sharing</strong> of personal information. <strong>We do not sell personal information</strong>, and because we request non-personalized ads only, we do not share it for cross-context behavioral advertising.</li>
             <li><strong>Right to limit use of sensitive personal information.</strong> We do not collect sensitive personal information as defined by the CCPA.</li>
             <li><strong>Right to non-discrimination</strong> for exercising any of these rights.</li>
           </ul>
 
           <h2>7. Data Retention</h2>
           <p>
-            We retain anonymous analytics data for the default Google Analytics retention period (currently 14 months). Contact form messages are retained only as long as needed to handle the inquiry, typically less than 90 days. The <code>geo</code> cookie expires after 24 hours.
+            We retain anonymous analytics data for the default Google Analytics retention period (currently 14 months). Contact form messages are retained only as long as needed to handle the inquiry, typically less than 90 days. The <code>geo</code> cookie expires after 24 hours. Advertising cookies are set and kept by Google under its own retention policies.
           </p>
 
           <h2>8. Security</h2>
@@ -147,12 +159,12 @@ export default function Privacy() {
 
           <h2>10. International Data Transfers</h2>
           <p>
-            Our hosting and analytics providers may process data in the United States and other jurisdictions. By using the Service, you understand that your data may be transferred to and processed in countries other than your own. We rely on the providers&apos; standard contractual clauses and other transfer mechanisms required by GDPR and similar laws.
+            Our hosting, analytics, and advertising providers may process data in the United States and other jurisdictions. By using the Service, you understand that your data may be transferred to and processed in countries other than your own. We rely on the providers&apos; standard contractual clauses and other transfer mechanisms required by GDPR and similar laws.
           </p>
 
           <h2>11. Do Not Track</h2>
           <p>
-            We honor the browser-level Global Privacy Control (GPC) signal where supported. The site does not implement personalized advertising or cross-site tracking.
+            We honor the browser-level Global Privacy Control (GPC) signal where supported. The site shows non-personalized ads only and does not run personalized advertising or build cross-site profiles of visitors.
           </p>
 
           <h2>12. Changes to This Policy</h2>
