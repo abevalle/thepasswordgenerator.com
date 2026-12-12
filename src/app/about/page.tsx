@@ -38,16 +38,16 @@ export default function About() {
   return (
     <main className="min-h-screen">
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-8">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-rose-600 text-center">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-neutral-900 dark:text-neutral-50 text-center">
           About The Password Generator
         </h1>
-        <p className="mt-4 text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+        <p className="mt-4 text-center text-neutral-600 dark:text-neutral-300 max-w-2xl mx-auto">
           A free, in-browser password tool built around one simple idea: your passwords should never leave your device.
         </p>
       </section>
 
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
-        <article className="rounded-2xl bg-white/60 backdrop-blur-lg dark:bg-gray-800/50 p-6 sm:p-10 shadow-xl border border-gray-200/60 dark:border-gray-700/60 prose prose-indigo dark:prose-invert max-w-none">
+        <article className="panel p-6 sm:p-10">
           <h2>The story</h2>
           <p>
             <strong>thepasswordgenerator.com</strong> sat dormant for years — a perfectly descriptive domain quietly expiring in
@@ -78,7 +78,7 @@ export default function About() {
           <h2>Get in touch</h2>
           <p>
             Bug reports, feature requests, and general feedback are welcome. The project is maintained by{' '}
-            <a href="https://abevalle.com" target="_blank" rel="noopener noreferrer" className="text-indigo-600 dark:text-indigo-400 hover:underline">
+            <a href="https://abevalle.com" target="_blank" rel="noopener noreferrer" className="text-emerald-600 dark:text-emerald-400 hover:underline">
               abevalle
             </a>
             . Use the contact form on abevalle.com to reach us directly.
@@ -87,15 +87,15 @@ export default function About() {
       </section>
 
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <h2 className="text-2xl font-bold text-center text-gray-900 dark:text-white mb-8">What we believe</h2>
+        <h2 className="text-2xl font-bold text-center text-neutral-900 dark:text-white mb-8">What we believe</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           {VALUES.map((value) => (
             <div
               key={value.title}
-              className="rounded-2xl bg-white/60 backdrop-blur-lg dark:bg-gray-800/50 p-6 shadow-xl border border-gray-200/60 dark:border-gray-700/60"
+              className="panel p-6"
             >
-              <h3 className="font-semibold text-gray-900 dark:text-white text-lg mb-1">{value.title}</h3>
-              <p className="text-sm text-gray-600 dark:text-gray-300">{value.body}</p>
+              <h3 className="font-semibold text-neutral-900 dark:text-white text-lg mb-1">{value.title}</h3>
+              <p className="text-sm text-neutral-600 dark:text-neutral-300">{value.body}</p>
             </div>
           ))}
         </div>

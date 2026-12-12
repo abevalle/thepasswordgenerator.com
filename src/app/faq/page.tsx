@@ -86,10 +86,10 @@ export default function FaqPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-8">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-rose-600 text-center">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-neutral-900 dark:text-neutral-50 text-center">
           Frequently Asked Questions
         </h1>
-        <p className="mt-4 text-center text-gray-600 dark:text-gray-300">
+        <p className="mt-4 text-center text-neutral-600 dark:text-neutral-300">
           Everything you might want to know about generating passwords safely in your browser.
         </p>
       </section>
@@ -99,15 +99,15 @@ export default function FaqPage() {
           {FAQS.map((faq) => (
             <details
               key={faq.q}
-              className="group rounded-2xl bg-white/60 backdrop-blur-lg dark:bg-gray-800/50 shadow-xl border border-gray-200/60 dark:border-gray-700/60 p-6"
+              className="group panel p-6"
             >
-              <summary className="font-semibold text-gray-900 dark:text-white cursor-pointer list-none flex justify-between items-center gap-4">
+              <summary className="font-semibold text-neutral-900 dark:text-white cursor-pointer list-none flex justify-between items-center gap-4">
                 <span>{faq.q}</span>
-                <svg className="w-5 h-5 text-indigo-500 transition-transform group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-emerald-500 transition-transform group-open:rotate-180 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg>
               </summary>
-              <p className="mt-3 text-gray-700 dark:text-gray-300">{faq.a}</p>
+              <p className="mt-3 text-neutral-700 dark:text-neutral-300">{faq.a}</p>
             </details>
           ))}
         </div>

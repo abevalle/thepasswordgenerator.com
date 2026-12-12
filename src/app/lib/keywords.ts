@@ -39,7 +39,7 @@ export function linkKeywords(input: string, links: KeywordLink[] = KEYWORD_LINKS
       : ''
     output = output.replace(
       pattern,
-      `<a href="${link.url}" class="text-indigo-600 dark:text-indigo-400 hover:underline"${attrs}>$1</a>`
+      `<a href="${link.url}" class="text-emerald-700 dark:text-emerald-400 underline underline-offset-2"${attrs}>$1</a>`
     )
     seen.add(link.keyword.toLowerCase())
   }
