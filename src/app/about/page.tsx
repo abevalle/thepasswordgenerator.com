@@ -4,7 +4,7 @@ import Footer from '../footer'
 export const metadata: Metadata = {
   title: 'About — The Password Generator',
   description:
-    'The story behind The Password Generator: a privacy-first, client-side password tool built to give every visitor strong passwords without tracking, accounts, or paywalls.',
+    'The story behind The Password Generator: a privacy-first, client-side password tool built to give every visitor strong passwords without accounts, uploads, or paywalls.',
   alternates: { canonical: '/about' },
   openGraph: {
     title: 'About — The Password Generator',
