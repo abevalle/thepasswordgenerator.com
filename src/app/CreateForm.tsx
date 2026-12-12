@@ -10,7 +10,21 @@ ReactGA.initialize('G-4HNF0DRJMG');
 
 type PasswordMode = 'random' | 'passphrase' | 'easy';
 
-const pickWord = () => WORD_LIST[Math.floor(Math.random() * WORD_LIST.length)];
+// Uniform random integer in [0, max) from the browser's cryptographically
+// secure source. Rejection sampling avoids modulo bias.
+const secureRandomInt = (max: number): number => {
+    if (max <= 0) return 0;
+    const limit = Math.floor(0x100000000 / max) * max;
+    const buf = new Uint32Array(1);
+    let x: number;
+    do {
+        crypto.getRandomValues(buf);
+        x = buf[0];
+    } while (x >= limit);
+    return x % max;
+};
+
+const pickWord = () => WORD_LIST[secureRandomInt(WORD_LIST.length)];
 
 const LEET_MAP: Record<string, string> = {
     a: '@', e: '3', i: '1', o: '0', s: '$', t: '7', l: '1'
@@ -69,7 +83,7 @@ export default function CreateForm() {
         let charListLength = charList.length
         let counter = 0
         while (counter < opts.pwLength) {
-            result += charList.charAt(Math.floor(Math.random() * charListLength));
+            result += charList.charAt(secureRandomInt(charListLength));
             counter += 1
         }
         return result;
@@ -83,7 +97,7 @@ export default function CreateForm() {
         }
         let result = words.join(opts.separator);
         if (opts.appendNumber) {
-            result += Math.floor(Math.random() * 100).toString().padStart(2, '0');
+            result += secureRandomInt(100).toString().padStart(2, '0');
         }
         return result;
     }, []);
@@ -97,7 +111,7 @@ export default function CreateForm() {
         let result = words.join('');
         if (opts.leetspeak) result = toLeet(result);
         for (let i = 0; i < opts.digitCount; i++) {
-            result += Math.floor(Math.random() * 10).toString();
+            result += secureRandomInt(10).toString();
         }
         return result;
     }, []);
