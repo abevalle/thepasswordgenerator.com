@@ -62,13 +62,13 @@ export default function NullWebNav({ theme, navLinks }: Props) {
     href === '/' ? pathname === '/' : pathname?.startsWith(href)
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 ${theme.bgClass} border-b border-gray-200/60 dark:border-gray-700/60 backdrop-blur-lg`}>
+    <nav className={`fixed top-0 left-0 right-0 z-50 ${theme.bgClass} border-b border-neutral-200 dark:border-neutral-800`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Brand */}
           <Link
             href={theme.brandUrl}
-            className="font-bold text-lg tracking-tight"
+            className="font-semibold tracking-tight text-neutral-900 dark:text-white"
             style={{ color: theme.primaryColor }}
           >
             {theme.brand}
@@ -81,7 +81,7 @@ export default function NullWebNav({ theme, navLinks }: Props) {
                 key={link.href}
                 href={link.href}
                 className={`text-sm font-medium transition-colors ${
-                  isActive(link.href) ? theme.activeClass : `${theme.textClass} hover:text-indigo-600 dark:hover:text-indigo-400`
+                  isActive(link.href) ? theme.activeClass : `${theme.textClass} hover:text-neutral-900 dark:hover:text-white`
                 }`}
               >
                 {link.label}
@@ -93,7 +93,7 @@ export default function NullWebNav({ theme, navLinks }: Props) {
               <button
                 type="button"
                 onClick={() => setToolsOpen((v) => !v)}
-                className={`flex items-center gap-1 text-sm font-medium ${theme.textClass} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors`}
+                className={`flex items-center gap-1 text-sm font-medium ${theme.textClass} hover:text-neutral-900 dark:hover:text-white transition-colors`}
                 aria-haspopup="menu"
                 aria-expanded={toolsOpen}
               >
@@ -105,7 +105,7 @@ export default function NullWebNav({ theme, navLinks }: Props) {
               {toolsOpen && (
                 <div
                   role="menu"
-                  className="absolute right-0 mt-2 w-72 rounded-2xl bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg shadow-xl border border-gray-200 dark:border-gray-700 p-2"
+                  className="absolute right-0 mt-2 w-72 rounded-lg bg-white dark:bg-neutral-900 shadow-md border border-neutral-200 dark:border-neutral-800 p-1"
                 >
                   {siblings.map((tool) => (
                     <a
@@ -113,11 +113,11 @@ export default function NullWebNav({ theme, navLinks }: Props) {
                       href={tool.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block rounded-xl px-3 py-2 hover:bg-indigo-50 dark:hover:bg-gray-700/60 transition-colors"
+                      className="block rounded-md px-3 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-800"
                       role="menuitem"
                     >
-                      <div className="font-medium text-gray-900 dark:text-white text-sm">{tool.name}</div>
-                      <div className="text-xs text-gray-500 dark:text-gray-400">{tool.description}</div>
+                      <div className="font-medium text-neutral-900 dark:text-white text-sm">{tool.name}</div>
+                      <div className="text-xs text-neutral-500 dark:text-neutral-400">{tool.description}</div>
                     </a>
                   ))}
                 </div>
@@ -130,7 +130,7 @@ export default function NullWebNav({ theme, navLinks }: Props) {
             href="https://nullweb.net"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden md:inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-200/60 dark:border-indigo-700/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors"
+            className="hidden md:inline-flex items-center px-3 py-1 text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white"
           >
             NullWeb.net
           </a>
@@ -139,7 +139,7 @@ export default function NullWebNav({ theme, navLinks }: Props) {
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className={`md:hidden inline-flex items-center justify-center p-2 rounded-md ${theme.textClass} hover:text-indigo-600 dark:hover:text-indigo-400`}
+            className={`md:hidden inline-flex items-center justify-center p-2 rounded-md ${theme.textClass} hover:text-neutral-900 dark:hover:text-white`}
             aria-label="Toggle navigation"
             aria-expanded={mobileOpen}
           >
@@ -158,7 +158,7 @@ export default function NullWebNav({ theme, navLinks }: Props) {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-gray-200 dark:border-gray-700 bg-white/95 dark:bg-gray-900/95 backdrop-blur-lg">
+        <div className="md:hidden border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950">
           <div className="px-4 py-3 space-y-1">
             {navLinks.map((link) => (
               <Link
@@ -167,26 +167,26 @@ export default function NullWebNav({ theme, navLinks }: Props) {
                 onClick={() => setMobileOpen(false)}
                 className={`block px-3 py-2 rounded-lg text-base font-medium ${
                   isActive(link.href)
-                    ? `${theme.activeClass} bg-indigo-50 dark:bg-gray-800`
-                    : `${theme.textClass} hover:bg-gray-50 dark:hover:bg-gray-800`
+                    ? `${theme.activeClass} bg-neutral-100 dark:bg-neutral-800`
+                    : `${theme.textClass} hover:bg-neutral-50 dark:hover:bg-neutral-800`
                 }`}
               >
                 {link.label}
               </Link>
             ))}
           </div>
-          <div className="px-4 py-3 border-t border-gray-200 dark:border-gray-700">
-            <div className="text-xs uppercase tracking-wider text-gray-500 dark:text-gray-400 px-3 mb-1">More Tools</div>
+          <div className="px-4 py-3 border-t border-neutral-200 dark:border-neutral-700">
+            <div className="text-xs uppercase tracking-wider text-neutral-500 dark:text-neutral-400 px-3 mb-1">More Tools</div>
             {siblings.map((tool) => (
               <a
                 key={tool.url}
                 href={tool.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block px-3 py-2 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800"
+                className="block px-3 py-2 rounded-lg hover:bg-neutral-50 dark:hover:bg-neutral-800"
               >
-                <div className="font-medium text-sm text-gray-900 dark:text-white">{tool.name}</div>
-                <div className="text-xs text-gray-500 dark:text-gray-400">{tool.description}</div>
+                <div className="font-medium text-sm text-neutral-900 dark:text-white">{tool.name}</div>
+                <div className="text-xs text-neutral-500 dark:text-neutral-400">{tool.description}</div>
               </a>
             ))}
           </div>
@@ -195,7 +195,7 @@ export default function NullWebNav({ theme, navLinks }: Props) {
               href="https://nullweb.net"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-200/60 dark:border-indigo-700/40"
+              className="inline-flex items-center px-3 py-1 text-xs font-medium text-neutral-500 dark:text-neutral-400"
             >
               NullWeb.net
             </a>

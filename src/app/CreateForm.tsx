@@ -282,24 +282,24 @@ export default function CreateForm() {
     };
 
     return (
-        <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center generator relative gap-4">
+        <div className="flex flex-col lg:flex-row items-center lg:items-start justify-center generator relative gap-6">
             {toastMessage && (
                 <Toast message={toastMessage.message} type={toastMessage.type} onClose={() => setToastMessage(null)} />
             )}
-            <form className="w-full max-w-md p-4 sm:p-8 rounded-2xl bg-white/60 backdrop-blur-lg dark:bg-gray-800/50 shadow-xl border border-gray-200/60 dark:border-gray-700/60">
+            <form className="panel w-full max-w-xl p-5 sm:p-6">
                 {!isBatchMode && (
-                    <div className="flex flex-col sm:flex-row rounded-xl overflow-hidden mb-6 sm:mb-8 group">
+                    <div className="flex flex-col sm:flex-row gap-2 mb-6">
                         <input 
                             type="text" 
                             id="generatedPassword" 
                             value={generatedPassword} 
-                            className="font-mono py-3 sm:py-4 px-3 sm:px-4 block w-full text-lg sm:text-xl text-gray-900 dark:text-indigo-100 bg-white/70 dark:bg-gray-900/50 border border-gray-200 dark:border-gray-700 rounded-xl sm:rounded-l-xl sm:rounded-r-none mb-2 sm:mb-0 focus:outline-none focus:ring-2 focus:ring-indigo-500" 
+                            aria-label="Generated password" className="font-mono py-3 px-3 block w-full text-lg text-neutral-900 dark:text-neutral-50 bg-neutral-50 dark:bg-neutral-950 border border-neutral-300 dark:border-neutral-700 rounded-md focus:outline-none focus:ring-2 focus:ring-emerald-500" 
                             readOnly 
                         />
                         <button
                             type="button"
                             onClick={handleCopyPassword}
-                            className="w-full sm:w-auto px-4 sm:px-8 py-3 sm:py-4 text-white font-semibold whitespace-nowrap bg-indigo-500 hover:bg-indigo-600 transition-all duration-200 hover:shadow-lg rounded-xl sm:rounded-l-none sm:rounded-r-xl"
+                            className="btn-secondary whitespace-nowrap px-5"
                         >
                             Copy
                         </button>
@@ -308,38 +308,26 @@ export default function CreateForm() {
                 
                 <div className="mb-6">
                     <div className="flex items-center justify-between mb-4">
-                        <label className="text-gray-700 dark:text-gray-200 font-medium">Password Style</label>
-                        <div className="inline-flex rounded-lg bg-gray-100 dark:bg-gray-800 p-1">
+                        <label className="text-neutral-700 dark:text-neutral-200 font-medium">Password Style</label>
+                        <div className="seg">
                             <button
                                 type="button"
                                 onClick={() => handleModeChange('random')}
-                                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
-                                    mode === 'random'
-                                        ? 'bg-purple-600 text-white shadow-lg'
-                                        : 'text-gray-400 hover:text-white'
-                                }`}
+                                aria-pressed={mode === 'random'}
                             >
                                 Random
                             </button>
                             <button
                                 type="button"
                                 onClick={() => handleModeChange('passphrase')}
-                                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
-                                    mode === 'passphrase'
-                                        ? 'bg-purple-600 text-white shadow-lg'
-                                        : 'text-gray-400 hover:text-white'
-                                }`}
+                                aria-pressed={mode === 'passphrase'}
                             >
                                 Passphrase
                             </button>
                             <button
                                 type="button"
                                 onClick={() => handleModeChange('easy')}
-                                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all ${
-                                    mode === 'easy'
-                                        ? 'bg-purple-600 text-white shadow-lg'
-                                        : 'text-gray-400 hover:text-white'
-                                }`}
+                                aria-pressed={mode === 'easy'}
                             >
                                 Easy
                             </button>
@@ -349,27 +337,19 @@ export default function CreateForm() {
 
                 <div className="mb-6">
                     <div className="flex items-center justify-between mb-4">
-                        <label className="text-gray-700 dark:text-gray-200 font-medium">Generation Mode</label>
-                        <div className="inline-flex rounded-lg bg-gray-100 dark:bg-gray-800 p-1">
+                        <label className="text-neutral-700 dark:text-neutral-200 font-medium">Generation Mode</label>
+                        <div className="seg">
                             <button
                                 type="button"
                                 onClick={() => setIsBatchMode(false)}
-                                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
-                                    !isBatchMode
-                                        ? 'bg-purple-600 text-white shadow-lg'
-                                        : 'text-gray-400 hover:text-white'
-                                }`}
+                                aria-pressed={!isBatchMode}
                             >
                                 Single
                             </button>
                             <button
                                 type="button"
                                 onClick={() => setIsBatchMode(true)}
-                                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${
-                                    isBatchMode
-                                        ? 'bg-purple-600 text-white shadow-lg'
-                                        : 'text-gray-400 hover:text-white'
-                                }`}
+                                aria-pressed={isBatchMode}
                             >
                                 Batch
                             </button>
@@ -378,50 +358,34 @@ export default function CreateForm() {
                     
                     {isBatchMode && (
                         <div className="flex items-center justify-between">
-                            <label className="text-gray-600 dark:text-gray-400 text-sm">Quantity</label>
+                            <label className="text-neutral-600 dark:text-neutral-400 text-sm">Quantity</label>
                             <div className="flex items-center gap-2">
-                                <div className="inline-flex rounded-lg bg-gray-100 dark:bg-gray-800 p-1">
+                                <div className="seg">
                                     <button
                                         type="button"
                                         onClick={() => { setBatchCount(10); setIsCustomBatch(false); }}
-                                        className={`px-3 py-1 rounded-md text-sm font-medium transition-all ${
-                                            batchCount === 10 && !isCustomBatch
-                                                ? 'bg-purple-600 text-white shadow-lg' 
-                                                : 'text-gray-400 hover:text-white'
-                                        }`}
+                                        aria-pressed={batchCount === 10 && !isCustomBatch}
                                     >
                                         10
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => { setBatchCount(50); setIsCustomBatch(false); }}
-                                        className={`px-3 py-1 rounded-md text-sm font-medium transition-all ${
-                                            batchCount === 50 && !isCustomBatch
-                                                ? 'bg-purple-600 text-white shadow-lg' 
-                                                : 'text-gray-400 hover:text-white'
-                                        }`}
+                                        aria-pressed={batchCount === 50 && !isCustomBatch}
                                     >
                                         50
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => { setBatchCount(100); setIsCustomBatch(false); }}
-                                        className={`px-3 py-1 rounded-md text-sm font-medium transition-all ${
-                                            batchCount === 100 && !isCustomBatch
-                                                ? 'bg-purple-600 text-white shadow-lg' 
-                                                : 'text-gray-400 hover:text-white'
-                                        }`}
+                                        aria-pressed={batchCount === 100 && !isCustomBatch}
                                     >
                                         100
                                     </button>
                                     <button
                                         type="button"
                                         onClick={() => setIsCustomBatch(true)}
-                                        className={`px-3 py-1 rounded-md text-sm font-medium transition-all ${
-                                            isCustomBatch
-                                                ? 'bg-purple-600 text-white shadow-lg' 
-                                                : 'text-gray-400 hover:text-white'
-                                        }`}
+                                        aria-pressed={isCustomBatch}
                                     >
                                         Custom
                                     </button>
@@ -433,7 +397,7 @@ export default function CreateForm() {
                                         max="1000"
                                         value={customBatchCount}
                                         onChange={(e) => setCustomBatchCount(Math.min(1000, Math.max(1, parseInt(e.target.value) || 1)))}
-                                        className="w-20 px-2 py-1 text-sm text-gray-900 dark:text-white bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md focus:border-indigo-500 focus:outline-none"
+                                        className="w-20 px-2 py-1 text-sm text-neutral-900 dark:text-white bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-600 rounded-md focus:border-emerald-600 focus:outline-none"
                                     />
                                 )}
                             </div>
@@ -443,49 +407,49 @@ export default function CreateForm() {
                 {mode === 'random' && (
                     <>
                         <div className="mt-2 mb-2">
-                            <label className="w-full block text-gray-700 dark:text-gray-200 mb-2">Password Length</label>
+                            <label className="w-full block text-neutral-700 dark:text-neutral-200 mb-2">Password Length</label>
                             <div className="flex items-center">
-                                <input type="number" min="8" max="256" value={passwordOpts.pwLength} onChange={handleInputChange} className="w-1/4 text-gray-900 dark:text-white bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded mr-2 px-2 py-1" />
-                                <input type="range" min="8" max="256" value={passwordOpts.pwLength} onChange={handleSliderChange} className="transparent h-[4px] w-full cursor-pointer appearance-none border-transparent bg-gray-200 dark:bg-gray-600" />
+                                <input type="number" min="8" max="256" value={passwordOpts.pwLength} onChange={handleInputChange} className="w-1/4 text-neutral-900 dark:text-white bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded mr-2 px-2 py-1" />
+                                <input type="range" min="8" max="256" value={passwordOpts.pwLength} onChange={handleSliderChange} className="h-1 w-full cursor-pointer appearance-none rounded bg-neutral-200 dark:bg-neutral-700 accent-emerald-600" />
                             </div>
                         </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
+                        <label className="relative flex items-center cursor-pointer py-1.5">
                             <input type='checkbox' id="az" name="a-z" className="sr-only peer" checked={passwordOpts.az} onChange={handleCheckboxChange} disabled={disabledOpts.includes('az')}></input>
-                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
-                            <span className="ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">a-z</span>
-                        </label><br />
-                        <label className="relative inline-flex items-center cursor-pointer">
+                            <div className="switch"></div>
+                            <span className="ml-3 text-sm text-neutral-700 dark:text-neutral-300">a-z</span>
+                        </label>
+                        <label className="relative flex items-center cursor-pointer py-1.5">
                             <input type='checkbox' id="AZ" name="A-Z" className="sr-only peer" checked={passwordOpts.AZ} onChange={handleCheckboxChange} disabled={disabledOpts.includes('AZ')}></input>
-                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
-                            <span className="ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">A-Z</span>
-                        </label><br />
-                        <label className="relative inline-flex items-center cursor-pointer">
+                            <div className="switch"></div>
+                            <span className="ml-3 text-sm text-neutral-700 dark:text-neutral-300">A-Z</span>
+                        </label>
+                        <label className="relative flex items-center cursor-pointer py-1.5">
                             <input type='checkbox' id="num" name="0-9" className="sr-only peer" checked={passwordOpts.num} onChange={handleCheckboxChange} disabled={disabledOpts.includes('num')}></input>
-                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
-                            <span className="ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">0-9</span>
-                        </label><br />
-                        <label className="relative inline-flex items-center cursor-pointer">
+                            <div className="switch"></div>
+                            <span className="ml-3 text-sm text-neutral-700 dark:text-neutral-300">0-9</span>
+                        </label>
+                        <label className="relative flex items-center cursor-pointer py-1.5">
                             <input type='checkbox' id="special" name="special" className="sr-only peer" checked={passwordOpts.special} onChange={handleCheckboxChange} disabled={disabledOpts.includes('special')}></input>
-                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
-                            <span className="ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">!@$%&</span>
-                        </label><br />
-                        <label className="relative inline-flex items-center cursor-pointer tooltip-container">
+                            <div className="switch"></div>
+                            <span className="ml-3 text-sm text-neutral-700 dark:text-neutral-300">!@$%&</span>
+                        </label>
+                        <label className="relative flex items-center cursor-pointer py-1.5 tooltip-container">
                             <input type='checkbox' id="ambiguous" name="ambiguous" className="sr-only peer" checked={passwordOpts.ambiguous} onChange={handleCheckboxChange}></input>
-                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
-                            <span className="ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">Avoid Ambiguous Characters <FontAwesomeIcon icon={faCircleInfo} /></span>
+                            <div className="switch"></div>
+                            <span className="ml-3 text-sm text-neutral-700 dark:text-neutral-300">Avoid Ambiguous Characters <FontAwesomeIcon icon={faCircleInfo} /></span>
                             <span className="tooltip-text">Avoid characters like &apos;0&apos;, &apos;O&apos;, &apos;I&apos;, and &apos;l&apos; to reduce ambiguity.</span>
-                        </label><br />
+                        </label>
                     </>
                 )}
 
                 {mode === 'passphrase' && (
                     <div className="space-y-4">
-                        <p className="text-xs text-gray-600 dark:text-gray-400 -mt-2 mb-2">
-                            Memorable phrases like <span className="font-mono text-indigo-600 dark:text-indigo-300">Happy-Tiger-Cloud-42</span>. Easy to type, hard to crack.
+                        <p className="text-xs text-neutral-600 dark:text-neutral-400 -mt-2 mb-2">
+                            Memorable phrases like <span className="font-mono text-emerald-700 dark:text-emerald-400">Happy-Tiger-Cloud-42</span>. Easy to type, hard to crack.
                         </p>
                         <div>
-                            <label className="w-full block text-gray-700 dark:text-gray-200 mb-2">
-                                Number of Words: <span className="text-indigo-600 dark:text-indigo-300 font-mono">{passphraseOpts.wordCount}</span>
+                            <label className="w-full block text-neutral-700 dark:text-neutral-200 mb-2">
+                                Number of Words: <span className="text-emerald-700 dark:text-emerald-400 font-mono">{passphraseOpts.wordCount}</span>
                             </label>
                             <div className="flex items-center">
                                 <input
@@ -494,7 +458,7 @@ export default function CreateForm() {
                                     max="10"
                                     value={passphraseOpts.wordCount}
                                     onChange={(e) => setPassphraseOpts({ ...passphraseOpts, wordCount: Math.min(10, Math.max(2, parseInt(e.target.value) || 2)) })}
-                                    className="w-1/4 text-gray-900 dark:text-white bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 rounded mr-2 px-2 py-1"
+                                    className="w-1/4 text-neutral-900 dark:text-white bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded mr-2 px-2 py-1"
                                 />
                                 <input
                                     type="range"
@@ -502,13 +466,13 @@ export default function CreateForm() {
                                     max="10"
                                     value={passphraseOpts.wordCount}
                                     onChange={(e) => setPassphraseOpts({ ...passphraseOpts, wordCount: +e.target.value })}
-                                    className="transparent h-[4px] w-full cursor-pointer appearance-none border-transparent bg-gray-200 dark:bg-gray-600"
+                                    className="h-1 w-full cursor-pointer appearance-none rounded bg-neutral-200 dark:bg-neutral-700 accent-emerald-600"
                                 />
                             </div>
                         </div>
                         <div>
-                            <label className="w-full block text-gray-700 dark:text-gray-200 mb-2">Separator</label>
-                            <div className="inline-flex rounded-lg bg-gray-100 dark:bg-gray-800 p-1 flex-wrap">
+                            <label className="w-full block text-neutral-700 dark:text-neutral-200 mb-2">Separator</label>
+                            <div className="seg flex-wrap">
                                 {[
                                     { value: '-', label: '-' },
                                     { value: '_', label: '_' },
@@ -520,38 +484,34 @@ export default function CreateForm() {
                                         key={opt.value}
                                         type="button"
                                         onClick={() => setPassphraseOpts({ ...passphraseOpts, separator: opt.value })}
-                                        className={`px-3 py-1 rounded-md text-sm font-medium transition-all ${
-                                            passphraseOpts.separator === opt.value
-                                                ? 'bg-purple-600 text-white shadow-lg'
-                                                : 'text-gray-400 hover:text-white'
-                                        }`}
+                                        aria-pressed={passphraseOpts.separator === opt.value}
                                     >
                                         {opt.label}
                                     </button>
                                 ))}
                             </div>
                         </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
+                        <label className="relative flex items-center cursor-pointer py-1.5">
                             <input type='checkbox' className="sr-only peer" checked={passphraseOpts.capitalize} onChange={(e) => setPassphraseOpts({ ...passphraseOpts, capitalize: e.target.checked })} />
-                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
-                            <span className="ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">Capitalize words</span>
-                        </label><br />
-                        <label className="relative inline-flex items-center cursor-pointer">
+                            <div className="switch"></div>
+                            <span className="ml-3 text-sm text-neutral-700 dark:text-neutral-300">Capitalize words</span>
+                        </label>
+                        <label className="relative flex items-center cursor-pointer py-1.5">
                             <input type='checkbox' className="sr-only peer" checked={passphraseOpts.appendNumber} onChange={(e) => setPassphraseOpts({ ...passphraseOpts, appendNumber: e.target.checked })} />
-                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
-                            <span className="ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">Append number</span>
+                            <div className="switch"></div>
+                            <span className="ml-3 text-sm text-neutral-700 dark:text-neutral-300">Append number</span>
                         </label>
                     </div>
                 )}
 
                 {mode === 'easy' && (
                     <div className="space-y-4">
-                        <p className="text-xs text-gray-600 dark:text-gray-400 -mt-2 mb-2">
-                            Short, memorable passwords like <span className="font-mono text-indigo-600 dark:text-indigo-300">happymonkey42</span>. Perfect for kids and beginners.
+                        <p className="text-xs text-neutral-600 dark:text-neutral-400 -mt-2 mb-2">
+                            Short, memorable passwords like <span className="font-mono text-emerald-700 dark:text-emerald-400">happymonkey42</span>. Perfect for kids and beginners.
                         </p>
                         <div>
-                            <label className="w-full block text-gray-700 dark:text-gray-200 mb-2">
-                                Number of Words: <span className="text-indigo-600 dark:text-indigo-300 font-mono">{easyOpts.wordCount}</span>
+                            <label className="w-full block text-neutral-700 dark:text-neutral-200 mb-2">
+                                Number of Words: <span className="text-emerald-700 dark:text-emerald-400 font-mono">{easyOpts.wordCount}</span>
                             </label>
                             <input
                                 type="range"
@@ -559,12 +519,12 @@ export default function CreateForm() {
                                 max="4"
                                 value={easyOpts.wordCount}
                                 onChange={(e) => setEasyOpts({ ...easyOpts, wordCount: +e.target.value })}
-                                className="transparent h-[4px] w-full cursor-pointer appearance-none border-transparent bg-gray-200 dark:bg-gray-600"
+                                className="h-1 w-full cursor-pointer appearance-none rounded bg-neutral-200 dark:bg-neutral-700 accent-emerald-600"
                             />
                         </div>
                         <div>
-                            <label className="w-full block text-gray-700 dark:text-gray-200 mb-2">
-                                Trailing Digits: <span className="text-indigo-600 dark:text-indigo-300 font-mono">{easyOpts.digitCount}</span>
+                            <label className="w-full block text-neutral-700 dark:text-neutral-200 mb-2">
+                                Trailing Digits: <span className="text-emerald-700 dark:text-emerald-400 font-mono">{easyOpts.digitCount}</span>
                             </label>
                             <input
                                 type="range"
@@ -572,18 +532,18 @@ export default function CreateForm() {
                                 max="6"
                                 value={easyOpts.digitCount}
                                 onChange={(e) => setEasyOpts({ ...easyOpts, digitCount: +e.target.value })}
-                                className="transparent h-[4px] w-full cursor-pointer appearance-none border-transparent bg-gray-200 dark:bg-gray-600"
+                                className="h-1 w-full cursor-pointer appearance-none rounded bg-neutral-200 dark:bg-neutral-700 accent-emerald-600"
                             />
                         </div>
-                        <label className="relative inline-flex items-center cursor-pointer">
+                        <label className="relative flex items-center cursor-pointer py-1.5">
                             <input type='checkbox' className="sr-only peer" checked={easyOpts.capitalize} onChange={(e) => setEasyOpts({ ...easyOpts, capitalize: e.target.checked })} />
-                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
-                            <span className="ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">Capitalize words</span>
-                        </label><br />
-                        <label className="relative inline-flex items-center cursor-pointer tooltip-container">
+                            <div className="switch"></div>
+                            <span className="ml-3 text-sm text-neutral-700 dark:text-neutral-300">Capitalize words</span>
+                        </label>
+                        <label className="relative flex items-center cursor-pointer py-1.5 tooltip-container">
                             <input type='checkbox' className="sr-only peer" checked={easyOpts.leetspeak} onChange={(e) => setEasyOpts({ ...easyOpts, leetspeak: e.target.checked })} />
-                            <div className="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-300 dark:peer-focus:ring-blue-800 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-blue-600"></div>
-                            <span className="ml-3 text-sm font-medium text-gray-700 dark:text-gray-300">Leetspeak <FontAwesomeIcon icon={faCircleInfo} /></span>
+                            <div className="switch"></div>
+                            <span className="ml-3 text-sm text-neutral-700 dark:text-neutral-300">Leetspeak <FontAwesomeIcon icon={faCircleInfo} /></span>
                             <span className="tooltip-text">Swap letters for numbers and symbols (a→@, e→3, i→1, o→0, s→$, t→7, l→1).</span>
                         </label>
                     </div>
@@ -592,7 +552,7 @@ export default function CreateForm() {
                 <button
                     type="button"
                     onClick={handleGeneratePasswordClick}
-                    className="w-full mt-8 text-white font-semibold py-4 px-6 rounded-xl bg-gradient-to-r from-indigo-600 to-rose-600 hover:from-indigo-700 hover:to-rose-700 transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="btn-primary w-full mt-6 py-3"
                 >
                     {isBatchMode
                         ? `Generate ${isCustomBatch ? customBatchCount : batchCount} ${mode === 'passphrase' ? 'Passphrases' : 'Passwords'}`
@@ -601,37 +561,37 @@ export default function CreateForm() {
             </form>
             
             {isBatchMode && batchPasswords.length > 0 && (
-                <div className="w-full max-w-md p-4 sm:p-8 rounded-2xl bg-white/60 backdrop-blur-lg dark:bg-gray-800/50 shadow-xl border border-gray-200/60 dark:border-gray-700/60">
+                <div className="panel w-full max-w-xl p-5 sm:p-6">
                     <div className="flex justify-between items-center mb-4">
-                        <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-200">Generated {batchPasswords.length} Passwords</h3>
+                        <h3 className="text-lg font-semibold text-neutral-800 dark:text-neutral-200">Generated {batchPasswords.length} Passwords</h3>
                         <div className="flex gap-2">
                             <button
                                 type="button"
                                 onClick={handleCopyAllPasswords}
-                                className="px-4 py-2 text-sm text-white font-semibold rounded-lg bg-indigo-500 hover:bg-indigo-600 transition-all duration-200 hover:shadow-lg"
+                                className="btn-secondary"
                             >
                                 Copy All
                             </button>
                             <button
                                 type="button"
                                 onClick={handleDownloadPasswords}
-                                className="px-4 py-2 text-sm text-white font-semibold rounded-lg bg-indigo-500 hover:bg-indigo-600 transition-all duration-200 hover:shadow-lg"
+                                className="btn-secondary"
                             >
                                 Download
                             </button>
                         </div>
                     </div>
-                    <div className="max-h-96 overflow-y-auto bg-white/80 dark:bg-gray-900/60 rounded-xl p-4 border border-gray-200 dark:border-gray-700">
+                    <div className="max-h-96 overflow-y-auto bg-neutral-50 dark:bg-neutral-950 rounded-md p-2 border border-neutral-200 dark:border-neutral-800">
                         {batchPasswords.map((password, index) => (
-                            <div key={index} className="flex justify-between items-center py-2 hover:bg-indigo-50 dark:hover:bg-gray-800 px-2 rounded">
-                                <span className="text-gray-800 dark:text-indigo-100 font-mono text-sm break-all mr-2">{password}</span>
+                            <div key={index} className="flex justify-between items-center py-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 px-2 rounded">
+                                <span className="text-neutral-800 dark:text-neutral-100 font-mono text-sm break-all mr-2">{password}</span>
                                 <button
                                     type="button"
                                     onClick={() => {
                                         navigator.clipboard.writeText(password);
                                         setToastMessage({ message: 'Password copied!', type: 'success' });
                                     }}
-                                    className="text-xs px-3 py-1 text-indigo-600 dark:text-indigo-300 hover:text-indigo-800 dark:hover:text-indigo-100 transition-colors shrink-0"
+                                    className="text-xs px-3 py-1 text-emerald-700 dark:text-emerald-400 hover:underline shrink-0"
                                 >
                                     Copy
                                 </button>

@@ -1,14 +1,7 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Poppins } from 'next/font/google'
 import Script from 'next/script'
 import Nav from './Nav'
-
-const poppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://thepasswordgenerator.com'),
@@ -59,7 +52,7 @@ export const metadata: Metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#6366F1',
+  themeColor: '#047857',
 }
 
 export default function RootLayout({
@@ -79,10 +72,10 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${poppins.className} bg-gradient-to-br from-indigo-50 to-rose-50 dark:from-gray-900 dark:to-gray-800 min-h-screen text-gray-900 dark:text-gray-100`}
+        className="font-sans antialiased bg-neutral-50 dark:bg-neutral-950 min-h-screen text-neutral-900 dark:text-neutral-100"
       >
         <Nav />
-        <div className="pt-20">{children}</div>
+        <div className="pt-16">{children}</div>
         <Script
           id="ga-loader"
           async

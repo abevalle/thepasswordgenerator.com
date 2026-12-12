@@ -21,16 +21,16 @@ export default function Privacy() {
   return (
     <main className="min-h-screen">
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-16 pb-8">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-rose-600 text-center">
+        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-neutral-900 dark:text-neutral-50 text-center">
           Privacy Policy
         </h1>
-        <p className="mt-4 text-center text-gray-600 dark:text-gray-300">
+        <p className="mt-4 text-center text-neutral-600 dark:text-neutral-300">
           Last updated: {lastUpdated}
         </p>
       </section>
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <article className="rounded-2xl bg-white/60 backdrop-blur-lg dark:bg-gray-800/50 shadow-xl border border-gray-200/60 dark:border-gray-700/60 p-6 sm:p-10 prose prose-indigo dark:prose-invert max-w-none">
+        <article className="panel doc p-6 sm:p-10">
           <h2>The TL;DR</h2>
           <p>
             <strong>The Password Generator (&ldquo;we&rdquo;, &ldquo;our&rdquo;, the &ldquo;Service&rdquo;) runs entirely in your browser.</strong> We do not see, store, log, or transmit

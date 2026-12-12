@@ -8,10 +8,10 @@ export default function Nav() {
       theme={{
         brand: 'Password Generator',
         brandUrl: '/',
-        primaryColor: '#6366F1',
-        bgClass: 'bg-white/80 dark:bg-gray-900/80',
-        textClass: 'text-gray-700 dark:text-gray-200',
-        activeClass: 'text-indigo-600 dark:text-indigo-400',
+        primaryColor: 'currentColor',
+        bgClass: 'bg-neutral-50 dark:bg-neutral-950',
+        textClass: 'text-neutral-600 dark:text-neutral-300',
+        activeClass: 'text-neutral-900 dark:text-white underline underline-offset-8 decoration-2 decoration-emerald-600',
       }}
       navLinks={[
         { label: 'Home', href: '/' },
