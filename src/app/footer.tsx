@@ -33,6 +33,9 @@ export default function Footer() {
         {/* Legal links */}
         <div className="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-700">
           <div className="flex flex-wrap justify-center gap-6 text-sm">
+            <Link href="/passphrase-generator" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white">
+              Passphrase Generator
+            </Link>
             <Link href="/faq" className="text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white">
               FAQ
             </Link>
