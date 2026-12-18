@@ -6,7 +6,7 @@ export type KeywordLink = {
 
 export const KEYWORD_LINKS: KeywordLink[] = [
   { keyword: 'password generator', url: '/' },
-  { keyword: 'passphrase generator', url: '/' },
+  { keyword: 'passphrase generator', url: '/passphrase-generator' },
   { keyword: 'random password', url: '/' },
   { keyword: 'memorable password', url: '/' },
   { keyword: 'leetspeak password', url: '/' },

@@ -15,6 +15,7 @@ export default function Nav() {
       }}
       navLinks={[
         { label: 'Home', href: '/' },
+        { label: 'Passphrase', href: '/passphrase-generator' },
         { label: 'Blog', href: '/blog' },
         { label: 'FAQ', href: '/faq' },
         { label: 'About', href: '/about' },

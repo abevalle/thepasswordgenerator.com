@@ -3,6 +3,7 @@
 import CreateForm from "./CreateForm"
 import Footer from "./footer"
 import Script from "next/script"
+import Link from "next/link"
 
 const FAQS: { q: string; a: string }[] = [
   {
@@ -153,6 +154,8 @@ export default function Home() {
           <p className="mt-3 text-neutral-700 dark:text-neutral-300 leading-relaxed">
             A 16-character <strong>random password</strong> like <code className="px-1 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono text-sm">J7$kPq2vXb!9wM4n</code> packs roughly 105 bits of entropy.
             A 4-word <strong>passphrase</strong> like <code className="px-1 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono text-sm">Happy-Tiger-Cloud-Robot</code> drawn from a 7,776-word list packs about 51 bits — strong enough for almost any account, and dramatically easier to type and remember. Passphrases are the right choice when you need to type a password on a TV, a console, or someone else&apos;s device.
+            For a passphrase built from the full 7,776-word EFF list, with a strength readout and advice on how many words to use, try the{' '}
+            <Link href="/passphrase-generator" className="text-emerald-700 dark:text-emerald-400 underline underline-offset-2">passphrase generator</Link>.
           </p>
 
           <h3 className="text-xl font-semibold text-neutral-900 dark:text-white mt-8 mb-2">When to use easy mode (and when not to)</h3>
